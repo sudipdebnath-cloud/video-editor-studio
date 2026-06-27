@@ -9,8 +9,15 @@ from io import BytesIO
 # --- 1. CONFIGURATION ---
 st.set_page_config(page_title="Video Editor Studio", page_icon="🎬", layout="centered")
 
+# --- CUSTOM CSS FOR MOBILE RESPONSIVENESS & HIDING MENU ---
 st.markdown("""
     <style>
+        /* Hide Streamlit top-right icons, header, and footer */
+        .stAppHeader, [data-testid="stHeader"], [data-testid="stToolbar"], #MainMenu, header, footer {
+            display: none !important;
+        }
+        
+        /* Mobile text scaling */
         @media (max-width: 550px) {
             h1 { font-size: 2rem !important; }
             h2 { font-size: 1.5rem !important; }
@@ -152,6 +159,18 @@ def process_video(video_path, start_time, end_time, aspect_ratio, speed, reverse
 
 # --- 3. MAIN APP UI ---
 def main():
+    
+    # --- BRANDING: PROFILE IMAGE & LINK ---
+    st.markdown("""
+    <div style="text-align:center; margin-bottom:0px; margin-top:20px;">
+        <a href="https://sudipdebnath-cloud.github.io/" target="_blank">
+            <img src="https://sudipdebnath-cloud.github.io/images/sd_dp.png"
+                 width="150"
+                 style="border-radius:50%; border:5px solid #1f77b4;">
+        </a>
+    </div>
+    """, unsafe_allow_html=True)
+    
     st.title("🎬 Video Editor Studio")
     
     uploaded_video = st.file_uploader("1. Upload Main Video", type=["mp4", "mov", "avi"])
